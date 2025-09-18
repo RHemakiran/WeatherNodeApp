@@ -1,0 +1,208 @@
+<div class="userpreference-container">
+  <div class="userpreference-header">
+    <h2>User Preferences Management</h2>
+    <p>Manage personalized settings for users</p>
+  </div>
+
+  <!-- User Selection -->
+  <div class="user-selection">
+    <div class="form-group">
+      <label for="user-select">Select User:</label>
+      <select 
+        id="user-select" 
+        [(ngModel)]="selectedUserId" 
+        (change)="onUserChange()" 
+        class="form-control"
+      >
+        <option value="">Choose a user...</option>
+        <option *ngFor="let user of users" [value]="user.id">
+          {{ user.name }} ({{ user.email }})
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading user preferences...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">
+    <div class="error-icon">⚠️</div>
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="success-message">
+    <div class="success-icon">✅</div>
+    <p>{{ successMessage }}</p>
+  </div>
+
+  <!-- Preferences Form -->
+  <div *ngIf="preferences && !isLoading" class="preferences-form">
+    <div class="form-section">
+      <h3>User Information</h3>
+      <div class="user-info">
+        <div class="user-avatar">{{ getSelectedUser()?.name?.charAt(0) }}</div>
+        <div class="user-details">
+          <h4>{{ getSelectedUser()?.name }}</h4>
+          <p>{{ getSelectedUser()?.email }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Location Settings</h3>
+      <div class="form-group">
+        <label for="default-location">Default Location:</label>
+        <input 
+          type="text" 
+          id="default-location" 
+          [(ngModel)]="preferences.defaultLocation" 
+          class="form-control"
+          placeholder="Enter default city or location"
+        >
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Display Units</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="temperature-unit">Temperature Unit:</label>
+          <select 
+            id="temperature-unit" 
+            [(ngModel)]="preferences.temperatureUnit" 
+            class="form-control"
+          >
+            <option *ngFor="let unit of temperatureUnits" [value]="unit.value">
+              {{ unit.label }}
+            </option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="wind-speed-unit">Wind Speed Unit:</label>
+          <select 
+            id="wind-speed-unit" 
+            [(ngModel)]="preferences.windSpeedUnit" 
+            class="form-control"
+          >
+            <option *ngFor="let unit of windSpeedUnits" [value]="unit.value">
+              {{ unit.label }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Notification Settings</h3>
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input 
+            type="checkbox" 
+            [(ngModel)]="preferences.alertNotifications"
+          >
+          <span class="checkmark"></span>
+          Enable weather alert notifications
+        </label>
+        
+        <label class="checkbox-label">
+          <input 
+            type="checkbox" 
+            [(ngModel)]="preferences.emailAlerts"
+          >
+          <span class="checkmark"></span>
+          Email alerts
+        </label>
+        
+        <label class="checkbox-label">
+          <input 
+            type="checkbox" 
+            [(ngModel)]="preferences.smsAlerts"
+          >
+          <span class="checkmark"></span>
+          SMS alerts
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label>Alert Types:</label>
+        <div class="alert-types-grid">
+          <label 
+            class="checkbox-label alert-type-item" 
+            *ngFor="let alertType of alertTypes"
+          >
+            <input 
+              type="checkbox" 
+              [checked]="isAlertTypeSelected(alertType.value)"
+              (change)="onAlertTypeChange(alertType.value, $event.target.checked)"
+            >
+            <span class="checkmark"></span>
+            {{ alertType.label }}
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Appearance & Language</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="language">Language:</label>
+          <select 
+            id="language" 
+            [(ngModel)]="preferences.language" 
+            class="form-control"
+          >
+            <option *ngFor="let lang of languages" [value]="lang.value">
+              {{ lang.label }}
+            </option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="theme">Theme:</label>
+          <select 
+            id="theme" 
+            [(ngModel)]="preferences.theme" 
+            class="form-control"
+          >
+            <option *ngFor="let theme of themes" [value]="theme.value">
+              {{ theme.label }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="form-actions">
+      <button 
+        (click)="savePreferences()" 
+        [disabled]="isSaving" 
+        class="btn btn-primary"
+      >
+        {{ isSaving ? 'Saving...' : 'Save Preferences' }}
+      </button>
+      
+      <button 
+        (click)="resetPreferences()" 
+        [disabled]="isSaving" 
+        class="btn btn-secondary"
+      >
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <!-- No User Selected -->
+  <div *ngIf="!selectedUserId && !isLoading" class="no-selection">
+    <div class="no-selection-icon">👤</div>
+    <h3>Select a User</h3>
+    <p>Choose a user from the dropdown above to manage their preferences.</p>
+  </div>
+</div>

@@ -1,0 +1,85 @@
+/* ===== Shared Header / Nav ===== */
+.wn-header {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 70px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  z-index: 1000;
+}
+
+.wn-header .logo a {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.wn-header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.wn-header nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .3s;
+}
+
+.wn-header nav ul li a:hover,
+.wn-header nav ul li a.active {
+  color: #ffeb3b;
+}
+
+/* mobile menu */
+.nav-toggle { display: none; }
+.nav-toggle-label {
+  display: none;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-toggle-label {
+    display: block;
+    width: 30px;
+    height: 25px;
+    position: relative;
+  }
+  .nav-toggle-label span,
+  .nav-toggle-label span::before,
+  .nav-toggle-label span::after {
+    position: absolute;
+    width: 100%; height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    content: '';
+    left: 0;
+    transition: .3s;
+  }
+  .nav-toggle-label span { top: 11px; }
+  .nav-toggle-label span::before { top: -8px; }
+  .nav-toggle-label span::after { top: 8px; }
+
+  nav {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.7);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s;
+  }
+  .nav-toggle:checked ~ nav { max-height: 200px; }
+  nav ul {
+    flex-direction: column;
+    padding: 1rem;
+  }
+}

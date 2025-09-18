@@ -1,0 +1,68 @@
+<div class="preferences-widget">
+  <!-- Header -->
+  <div class="preferences-header">
+    <h2>🎨 Theme Preferences</h2>
+    <p>Customize your weather app appearance</p>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading preferences...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">
+    <div class="error-icon">⚠️</div>
+    <p>{{ error }}</p>
+    <button (click)="loadUserPreferences()" class="retry-btn">Try Again</button>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="success-message">
+    <div class="success-icon">✅</div>
+    <p>{{ successMessage }}</p>
+  </div>
+
+  <!-- Preferences Form -->
+  <div *ngIf="preferences && !isLoading" class="preferences-form">
+    
+    <!-- Theme Settings -->
+    <div class="form-section">
+      <h3>🎨 Choose Your Theme</h3>
+      <div class="form-group">
+        <label for="theme">Theme</label>
+        <select 
+          id="theme" 
+          [(ngModel)]="preferences.theme" 
+          class="form-control"
+        >
+          <option *ngFor="let theme of themes" [value]="theme.value">
+            {{ theme.label }}
+          </option>
+        </select>
+        <small class="form-help">Select your preferred color theme for the application</small>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="form-actions">
+      <button 
+        (click)="savePreferences()" 
+        [disabled]="isSaving" 
+        class="btn btn-primary"
+      >
+        <span *ngIf="!isSaving">💾 Save Theme</span>
+        <span *ngIf="isSaving">⏳ Saving...</span>
+      </button>
+      
+      <button 
+        (click)="resetPreferences()" 
+        [disabled]="isSaving" 
+        class="btn btn-secondary"
+      >
+        🔄 Reset to Default
+      </button>
+    </div>
+  </div>
+</div>

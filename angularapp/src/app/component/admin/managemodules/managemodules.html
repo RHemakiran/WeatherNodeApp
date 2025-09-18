@@ -1,0 +1,108 @@
+<!-- Navbar -->
+<nav class="navbar glass">
+  <div class="nav-left">
+    <button class="back-btn" (click)="goBack()">← Back to Dashboard</button>
+    <h1 class="logo">WeatherNode</h1>
+  </div>
+  <button class="logout-btn" (click)="logout()">Logout</button>
+</nav>
+
+<!-- Container -->
+<main class="page-container glass">
+  <h2>⚙️ Manage Modules</h2>
+
+  <!-- Search and Add Module -->
+  <div class="search-box">
+    <input 
+      type="text" 
+      [(ngModel)]="searchTerm" 
+      (input)="searchModules()"
+      placeholder="Search modules..." 
+      name="search"/>
+    <button class="add-btn" (click)="addModule()">+ Add Module</button>
+  </div>
+
+  <!-- Add New Module Form -->
+  <div class="form-section glass">
+    <h3>Add New Module</h3>
+    <form (ngSubmit)="addModule()">
+      <input 
+        type="text" 
+        [(ngModel)]="newModule.name"
+        name="name"
+        placeholder="Module Name" 
+        required />
+      <input 
+        type="text" 
+        [(ngModel)]="newModule.category"
+        name="category"
+        placeholder="Category" 
+        required />
+      <textarea 
+        [(ngModel)]="newModule.description"
+        name="description"
+        placeholder="Description" 
+        required></textarea>
+      <button type="submit">Add Module</button>
+    </form>
+  </div>
+
+  <!-- Module Cards -->
+  <div class="module-list">
+    <div class="module-card" *ngFor="let module of filteredModules">
+      <h3>{{ module.name }}</h3>
+      <p>{{ module.description }}</p>
+      <div class="module-info">
+        <span class="category">{{ module.category }}</span>
+        <div class="module-actions">
+          <label class="switch">
+            <input 
+              type="checkbox" 
+              [checked]="module.enabled"
+              (change)="toggleModule(module)"
+              [id]="'toggle-' + module.id">
+            <span class="slider"></span>
+          </label>
+          <button class="edit-btn" (click)="editModule(module)">Edit</button>
+          <button class="delete-btn" (click)="deleteModule(module)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Module Table -->
+  <div class="table-section">
+    <h3>All Modules ({{ filteredModules.length }})</h3>
+    <table class="glass-table">
+      <thead>
+        <tr>
+          <th>Module</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let module of filteredModules">
+          <td>{{ module.name }}</td>
+          <td>{{ module.category }}</td>
+          <td>{{ module.description }}</td>
+          <td>
+            <span [class]="module.enabled ? 'status-enabled' : 'status-disabled'">
+              {{ module.enabled ? 'Enabled' : 'Disabled' }}
+            </span>
+          </td>
+          <td>
+            <button class="action-btn" (click)="toggleModule(module)">
+              {{ module.enabled ? 'Disable' : 'Enable' }}
+            </button>
+            <button class="edit-btn" (click)="editModule(module)">Edit</button>
+            <button class="delete-btn" (click)="deleteModule(module)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+

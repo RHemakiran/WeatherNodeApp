@@ -1,0 +1,125 @@
+<div class="location-container">
+  <div class="location-header">
+    <h2>Location Management</h2>
+    <p>Search and select locations to track weather data</p>
+  </div>
+
+  <!-- Search Section -->
+  <div class="search-section">
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (input)="searchLocations()" 
+        placeholder="Search for a city or location..."
+        class="search-input"
+      >
+      <button (click)="searchLocations()" class="search-btn" [disabled]="isSearching">
+        {{ isSearching ? '⟳' : '🔍' }}
+      </button>
+    </div>
+
+    <!-- Search Results -->
+    <div *ngIf="searchResults.length > 0" class="search-results">
+      <h4>Search Results</h4>
+      <div class="result-item" *ngFor="let result of searchResults" (click)="selectLocation(result)">
+        <div class="result-info">
+          <span class="result-name">{{ result.name }}</span>
+        </div>
+        <div class="result-coords">
+          {{ result.lat.toFixed(2) }}, {{ result.lon.toFixed(2) }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popular Locations -->
+  <div class="popular-locations">
+    <h3>Popular Locations</h3>
+    <div class="location-grid">
+      <div 
+        class="location-card" 
+        *ngFor="let location of popularLocations" 
+        (click)="selectPopularLocation(location)"
+        [class.selected]="selectedLocation?.name === location.name"
+      >
+        <div class="location-name">{{ location.name }}</div>
+        <div class="location-coords">{{ location.lat.toFixed(1) }}, {{ location.lon.toFixed(1) }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Selected Location Weather -->
+  <div *ngIf="selectedLocation" class="selected-location">
+    <div class="location-info">
+      <h3>{{ selectedLocation.name }}</h3>
+      <p>Coordinates: {{ selectedLocation.lat.toFixed(4) }}, {{ selectedLocation.lon.toFixed(4) }}</p>
+      <button (click)="clearSelection()" class="clear-btn">Clear Selection</button>
+    </div>
+
+    <!-- Weather Data -->
+    <div *ngIf="weatherData" class="weather-data">
+      <div class="current-weather">
+        <div class="weather-main">
+          <img [src]="getWeatherIconUrl(weatherData.current.icon)" [alt]="weatherData.current.description" class="weather-icon">
+          <div class="weather-details">
+            <div class="temperature">{{ formatTemperature(weatherData.current.temperature) }}</div>
+            <div class="condition">{{ weatherData.current.description | titlecase }}</div>
+            <div class="location-name">{{ weatherData.location.name }}</div>
+          </div>
+        </div>
+        
+        <div class="weather-stats">
+          <div class="stat-item">
+            <span class="stat-label">Humidity</span>
+            <span class="stat-value">{{ formatHumidity(weatherData.current.humidity) }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Wind Speed</span>
+            <span class="stat-value">{{ formatWindSpeed(weatherData.current.windSpeed) }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Condition</span>
+            <span class="stat-value">{{ getWeatherCondition(weatherData.current.weatherCode) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Forecast -->
+      <div class="forecast-section">
+        <h4>5-Day Forecast</h4>
+        <div class="forecast-grid">
+          <div class="forecast-item" *ngFor="let day of weatherData.forecast">
+            <div class="forecast-date">{{ day.date | date:'EEE' }}</div>
+            <img [src]="getWeatherIconUrl(day.icon)" [alt]="day.description" class="forecast-icon">
+            <div class="forecast-temps">
+              <span class="temp-high">{{ formatTemperature(day.temperature.max) }}</span>
+              <span class="temp-low">{{ formatTemperature(day.temperature.min) }}</span>
+            </div>
+            <div class="forecast-desc">{{ day.description | titlecase }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading weather data...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error" class="error-state">
+      <div class="error-icon">⚠️</div>
+      <p>{{ error }}</p>
+      <button (click)="loadWeatherData()" class="retry-btn">Retry</button>
+    </div>
+  </div>
+
+  <!-- No Selection State -->
+  <div *ngIf="!selectedLocation" class="no-selection">
+    <div class="no-selection-icon">📍</div>
+    <h3>Select a Location</h3>
+    <p>Choose a location from the popular locations above or search for a specific city to view weather data.</p>
+  </div>
+</div>

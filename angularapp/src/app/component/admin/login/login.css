@@ -1,0 +1,223 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+/* Body */
+.auth-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2558d0, #b052ab);
+  transition: background 1s ease;
+}
+
+/* Night Mode */
+.auth-body.night-mode {
+  background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
+}
+
+/* Toggle Button */
+.mode-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  z-index: 20;
+  transition: 0.3s;
+}
+.mode-toggle:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+/* Stars */
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  background-image: radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 200px 150px, #fff, transparent),
+    radial-gradient(2px 2px at 400px 80px, #fff, transparent),
+    radial-gradient(2px 2px at 600px 200px, #fff, transparent),
+    radial-gradient(2px 2px at 800px 120px, #fff, transparent),
+    radial-gradient(2px 2px at 1000px 180px, #fff, transparent);
+  background-size: cover;
+  animation: twinkle 4s infinite alternate;
+  display: none;
+  z-index: 0;
+}
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* Moon */
+#moon {
+  position: absolute;
+  top: 80px;
+  right: 100px;
+  width: 80px;
+  height: 80px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 30px 10px rgba(255, 255, 255, 0.6);
+  z-index: 5;
+  display: none;
+}
+
+/* Clouds */
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: moveClouds 20s linear infinite;
+}
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+.cloud1 {
+  width: 120px;
+  height: 60px;
+  top: 100px;
+  left: -150px;
+  animation-duration: 18s;
+}
+.cloud1::before { width: 80px; height: 80px; top: -20px; left: 10px; }
+.cloud1::after { width: 100px; height: 100px; top: -40px; left: 50px; }
+
+.cloud2 {
+  width: 150px;
+  height: 70px;
+  top: 200px;
+  left: -200px;
+  animation-duration: 23s;
+}
+.cloud2::before { width: 100px; height: 100px; top: -30px; left: 20px; }
+.cloud2::after { width: 120px; height: 120px; top: -50px; left: 70px; }
+
+.cloud3 {
+  width: 100px;
+  height: 50px;
+  top: 300px;
+  left: -120px;
+  animation-duration: 27s;
+}
+.cloud3::before { width: 70px; height: 70px; top: -15px; left: 5px; }
+.cloud3::after { width: 90px; height: 90px; top: -35px; left: 40px; }
+
+@keyframes moveClouds {
+  0% { left: -250px; }
+  100% { left: 110%; }
+}
+
+/* Glassmorphic Container */
+.auth-container.glass {
+  position: relative;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2.5rem;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  max-width: 360px;
+  z-index: 1;
+  animation: fadeIn 1s ease-out;
+}
+
+.auth-container h1 {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.auth-container h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+/* Inputs */
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.input-group input {
+  width: 100%;
+  padding: 12px 12px 12px 40px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.8);
+  transition: 0.3s ease;
+}
+.input-group input:focus {
+  background: #fff;
+  box-shadow: 0 0 6px rgba(0, 198, 255, 0.5);
+}
+
+/* Button */
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.login-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0, 114, 255, 0.4);
+}
+
+/* Signup Text */
+.signup-text {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #fff;
+}
+.signup-text a {
+  color: #ffeb3b;
+  font-weight: 600;
+  text-decoration: none;
+}
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,122 @@
+<div class="alert-container">
+  <div class="alert-header">
+    <h2>Weather Alerts Management</h2>
+    <p>Monitor and manage severe weather notifications for different locations</p>
+  </div>
+
+  <!-- Controls Section -->
+  <div class="controls-section">
+    <div class="control-group">
+      <label for="location-select">Select Location:</label>
+      <select id="location-select" [(ngModel)]="selectedLocation" (change)="onLocationChange()" class="form-control">
+        <option value="">Choose a location...</option>
+        <option *ngFor="let location of locations" [value]="location.name">
+          {{ location.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="search-input">Search Alerts:</label>
+      <input 
+        id="search-input" 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (input)="onFilterChange()" 
+        placeholder="Search by title or description..."
+        class="form-control"
+      >
+    </div>
+
+    <div class="control-group">
+      <label for="severity-select">Filter by Severity:</label>
+      <select id="severity-select" [(ngModel)]="selectedSeverity" (change)="onFilterChange()" class="form-control">
+        <option *ngFor="let option of severityOptions" [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="type-select">Filter by Type:</label>
+      <select id="type-select" [(ngModel)]="selectedType" (change)="onFilterChange()" class="form-control">
+        <option *ngFor="let option of typeOptions" [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+    </div>
+
+    <button (click)="refreshAlerts()" class="btn btn-primary" [disabled]="isLoading">
+      {{ isLoading ? 'Loading...' : 'Refresh Alerts' }}
+    </button>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading weather alerts...</p>
+  </div>
+
+  <!-- Alerts List -->
+  <div *ngIf="!isLoading && !error && filteredAlerts.length > 0" class="alerts-list">
+    <h3>Active Weather Alerts ({{ filteredAlerts.length }})</h3>
+    <div class="alert-card" *ngFor="let alert of filteredAlerts" [class]="getSeverityClass(alert.severity)">
+      <div class="alert-header-card">
+        <div class="alert-icon">{{ getTypeIcon(alert.type) }}</div>
+        <div class="alert-title-section">
+          <h4>{{ alert.title }}</h4>
+          <div class="alert-meta">
+            <span class="alert-type">{{ alert.type | titlecase }}</span>
+            <span class="alert-severity">{{ alert.severity | titlecase }}</span>
+            <span class="alert-location">{{ alert.location }}</span>
+          </div>
+        </div>
+        <div class="alert-actions">
+          <button 
+            *ngIf="alert.isActive" 
+            (click)="dismissAlert(alert)" 
+            class="btn btn-sm btn-outline">
+            Dismiss
+          </button>
+        </div>
+      </div>
+      
+      <div class="alert-content">
+        <p class="alert-description">{{ alert.description }}</p>
+        <div class="alert-timing">
+          <div class="timing-item">
+            <strong>Start:</strong> {{ formatDate(alert.startTime) }}
+          </div>
+          <div class="timing-item">
+            <strong>End:</strong> {{ formatDate(alert.endTime) }}
+          </div>
+          <div class="timing-item">
+            <strong>Status:</strong> 
+            <span [class]="alert.isActive ? 'status-active' : 'status-inactive'">
+              {{ alert.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Alerts Message -->
+  <div *ngIf="!isLoading && !error && filteredAlerts.length === 0 && selectedLocation" class="no-alerts">
+    <div class="no-alerts-icon">✅</div>
+    <h3>No Weather Alerts</h3>
+    <p>There are currently no weather alerts for {{ selectedLocation }}.</p>
+  </div>
+
+  <!-- Select Location Message -->
+  <div *ngIf="!isLoading && !error && !selectedLocation" class="select-location">
+    <div class="select-location-icon">📍</div>
+    <h3>Select a Location</h3>
+    <p>Choose a location from the dropdown above to view weather alerts.</p>
+  </div>
+</div>

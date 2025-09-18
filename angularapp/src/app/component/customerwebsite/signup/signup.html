@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Sign Up</title>
+  <link rel="stylesheet" routerLink="signup.css">
+</head>
+<body class="signup-body">
+
+  <!-- Back to Home Link -->
+  <div class="back-to-home-top">
+    <a routerLink="/landing">← Back to Home</a>
+  </div>
+
+  <!-- Moving Clouds Background -->
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="cloud cloud3"></div>
+
+  <!-- Glassmorphic Signup Card -->
+  <div class="signup-container glass">
+    <h1>Weather Portal</h1>
+    <h2>Create Your Account</h2>
+
+    <form (ngSubmit)="onSignup()" #signupForm="ngForm">
+      <div class="input-group">
+        <input 
+          type="text" 
+          placeholder="Full Name" 
+          [(ngModel)]="signupData.name"
+          name="name"
+          required>
+      </div>
+      <div class="input-group">
+        <input 
+          type="email" 
+          placeholder="Email Address" 
+          [(ngModel)]="signupData.email"
+          name="email"
+          required>
+      </div>
+      <div class="input-group">
+        <input 
+          type="tel" 
+          placeholder="Phone Number" 
+          [(ngModel)]="signupData.phone"
+          name="phone"
+          required>
+      </div>
+      <div class="input-group">
+        <input 
+          type="password" 
+          placeholder="Password" 
+          [(ngModel)]="signupData.password"
+          name="password"
+          required>
+      </div>
+      <button type="submit" class="signup-btn">Sign Up</button>
+    </form>
+
+    <p class="login-link">
+      Already have an account? <a routerLink="/customer/login">Login here</a>
+    </p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WeatherNode - Login</title>
+  <link rel="stylesheet" routerLink="login.css"/>
+</head>
+<body class="auth-body" [class.night-mode]="isNightMode">
+
+  <!-- Toggle Button -->
+  <button (click)="toggleMode()" class="mode-toggle">
+    {{ isNightMode ? '☀️ Day Mode' : '🌙 Night Mode' }}
+  </button>
+
+  <!-- Stars (hidden in day mode) -->
+  <div class="stars" [style.display]="isNightMode ? 'block' : 'none'"></div>
+
+  <!-- Moon (visible only in night mode) -->
+  <div id="moon" [style.display]="isNightMode ? 'block' : 'none'"></div>
+
+  <!-- Clouds -->
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="cloud cloud3"></div>
+
+  <!-- Glassmorphic Login Card -->
+  <div class="auth-container glass">
+    <h1>WeatherNode</h1>
+    <h2>Admin Login</h2>
+    <p class="back-to-home">
+      <a routerLink="/landing">← Back to Home</a>
+    </p>
+
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+      <div class="input-group">
+        <span class="icon"></span>
+        <input 
+          type="text" 
+          placeholder="Enter Name" 
+          [(ngModel)]="loginData.name"
+          name="name"
+          required />
+      </div>
+      <div class="input-group">
+        <span class="icon"></span>
+        <input 
+          type="tel" 
+          placeholder="Enter Phone" 
+          [(ngModel)]="loginData.phone"
+          name="phone"
+          required />
+      </div>
+      <div class="input-group">
+        <span class="icon"></span>
+        <input 
+          type="password" 
+          placeholder="Enter Password" 
+          [(ngModel)]="loginData.password"
+          name="password"
+          required />
+      </div>
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+  </div>
+
+</body>
+</html>

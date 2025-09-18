@@ -1,0 +1,41 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(to top, #87ceeb, #ffffff);
+  margin: 0;
+  padding: 0;
+}
+.page-header {
+  text-align: center;
+  padding: 30px 20px;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+}
+.back-btn {
+  display: inline-block;
+  margin-top: 10px;
+  color: #2196F3;
+  text-decoration: none;
+  font-weight: 600;
+}
+.content {
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+.story-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: rgba(255,255,255,0.9);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: transform 0.25s;
+}
+.card:hover {
+  transform: translateY(-6px);
+}
+.card.sunny { border-top: 5px solid #fbc02d; }
+.card.rainy { border-top: 5px solid #2196F3; }

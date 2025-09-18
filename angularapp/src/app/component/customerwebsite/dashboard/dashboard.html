@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard</title>
+  <link rel="stylesheet" routerLink="dashboard.css">
+</head>
+<body [attr.data-weather]="weatherCondition">
+  <!-- Always visible sun and clouds -->
+  <div class="sun"></div>
+  <div class="clouds">
+    <div class="cloud cloud1">☁️</div>
+    <div class="cloud cloud2">☁️</div>
+    <div class="cloud cloud3">☁️</div>
+    <div class="cloud cloud4">☁️</div>
+  </div>
+  <!-- ===== Header / Navigation ===== -->
+  <header class="main-header">
+    <div class="logo">🌤️ Weather Portal</div>
+    <nav class="nav-links">
+      <a routerLink="/landing" class="nav-btn home-btn">🏠 Home</a>
+      <a *ngIf="modules['Weather Storytelling'] !== false" routerLink="/customer/storytelling" class="nav-btn storytelling-btn">📖 Storytelling</a>
+      <a *ngIf="modules['Eco Impact'] !== false" routerLink="/customer/ecofriendly" class="nav-btn eco-btn">🌱 Eco-Friendly</a>
+      <a routerLink="/customer/location" class="nav-btn location-btn">📍 Location</a>
+      <a routerLink="/customer/userpreference" class="nav-btn theme-btn">🎨 Theme</a>
+      <a (click)="logout()" class="logout-btn" style="cursor: pointer;">Logout</a>
+    </nav>
+  </header>
+
+  <!-- ===== Welcome Section ===== -->
+  <section class="welcome">
+    <h1>Welcome back, <span class="username">{{ userName }}</span>!</h1>
+    <p>Check today's weather highlights and explore new experiences.</p>
+
+    <!-- City Control (weather auto-detected) -->
+    <div class="controls">
+      <input type="text" placeholder="Enter geographic location: city, village, country, coordinates (e.g., 40.7128, -74.0060)" [(ngModel)]="city" (input)="onCityChange()" [disabled]="isLoading" />
+      <button class="submit-btn" (click)="onCitySubmit()" [disabled]="isLoading || !city">
+        <span *ngIf="!isLoading">Get weather</span>
+        <span *ngIf="isLoading">⏳ Loading...</span>
+      </button>
+    </div>
+    
+    <div class="error-message" *ngIf="searchError">
+      <p>❌ {{ searchError }}</p>
+    </div>
+    <div class="loading-progress" *ngIf="isLoading">
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+      <p>{{ conditionLabel }}</p>
+    </div>
+  </section>
+
+  <!-- ===== Weather Summary Cards ===== -->
+  <section class="weather-cards">
+    <div class="card sunny">
+      <h2>Today in {{ city || 'Your City' }}</h2>
+      <div class="weather-main" *ngIf="temperatureC !== null">
+        <div class="weather-icon">
+          <img [src]="weatherService.getWeatherIconUrl(currentWeatherIcon)" 
+               [alt]="conditionLabel || weatherCondition"
+               class="weather-img">
+        </div>
+        <p class="temp">{{ temperatureC }} °C – {{ conditionLabel || weatherCondition }}</p>
+      </div>
+     
+      <div class="metrics" *ngIf="humidityPct !== null || windKph !== null">
+        <span *ngIf="humidityPct !== null">💧 {{ humidityPct }}% RH</span>
+        <span *ngIf="windKph !== null">💨 {{ windKph }} km/h</span>
+      </div>
+      <button class="refresh-btn" (click)="fetchWeather()">Refresh now</button>
+    </div>
+
+    <div class="card forecast">
+      <h2>Tomorrow in {{ city || 'Your City' }}</h2>
+      <div class="weather-main" *ngIf="tomorrowTemp !== null">
+        <div class="weather-icon">
+          <img [src]="weatherService.getWeatherIconUrl(tomorrowWeatherIcon)" 
+               [alt]="tomorrowLabel || tomorrowCondition"
+               class="weather-img">
+        </div>
+        <p class="temp">{{ tomorrowTemp }} °C – {{ tomorrowLabel || tomorrowCondition }}</p>
+      </div>
+      <p *ngIf="tomorrowTemp === null">Fetching tomorrow's forecast…</p>
+      <div class="metrics" *ngIf="tomorrowHumidity !== null || tomorrowWind !== null">
+        <span *ngIf="tomorrowHumidity !== null">💧 {{ tomorrowHumidity }}% RH</span>
+        <span *ngIf="tomorrowWind !== null">💨 {{ tomorrowWind }} km/h</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Weather Alerts ===== -->
+  <section class="weather-alerts">
+    <app-alert></app-alert>
+  </section>
+
+  <!-- ===== Location Widget ===== -->
+  <section class="location-widget">
+    <app-location></app-location>
+  </section>
+
+
+  <!-- ===== Extra Features ===== -->
+  <section class="extra-features">
+    <h2>Explore More</h2>
+    <div class="feature-grid">
+      <a routerLink="/customer/location" class="feature-card">
+        <h3>📍 Select Location</h3>
+        <p>Choose and manage your preferred weather locations.</p>
+      </a>
+      <a routerLink="/customer/userpreference" class="feature-card">
+        <h3>🎨 Theme Preferences</h3>
+        <p>Customize your dashboard appearance and settings.</p>
+      </a>
+      <a *ngIf="modules['Weather Storytelling'] !== false" routerLink="/customer/storytelling" class="feature-card">
+        <h3>Weather Storytelling</h3>
+        <p>Experience immersive weather-based stories.</p>
+      </a>
+      <a *ngIf="modules['Eco Impact'] !== false" routerLink="/customer/ecofriendly" class="feature-card">
+        <h3>Eco-Impact Insights</h3>
+        <p>Learn how today's weather impacts our planet.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    &copy; 2025 Weather Portal • Built for a cleaner, greener world
+  </footer>
+</body>
+</html>

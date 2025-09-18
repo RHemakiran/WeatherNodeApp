@@ -1,0 +1,45 @@
+<!-- Admin Dashboard Template -->
+
+<!-- Background -->
+<div class="background">
+  <div class="circle small"></div>
+  <div class="circle medium"></div>
+  <div class="circle large"></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar glass">
+  <div class="nav-left">
+    <button class="back-btn" (click)="goBack()">← Back to Home</button>
+    <h1 class="logo">WeatherNode</h1>
+  </div>
+  <button class="logout-btn" (click)="logout()">Logout</button>
+</nav>
+
+<!-- Main Dashboard -->
+<main class="dashboard glass">
+  <h2>Welcome, {{ userName }} </h2>
+
+  <!-- Dashboard Grid -->
+  <div class="grid">
+    <div class="card" routerLink="/admin/manageusers">
+      👥 <h3>Manage Users</h3>
+      <p>View and manage all registered users</p>
+    </div>
+
+    <div class="card" routerLink="/admin/managemodules">
+      ⚙️ <h3>Manage Modules</h3>
+      <p>Control weather features & insights</p>
+    </div>
+
+    <div class="card">
+      ☀️ <h3>Weather Insights</h3>
+      <p>Check live climate conditions</p>
+    </div>
+
+    <div class="card">
+      🌱 <h3>Eco Impact</h3>
+      <p>Track environment-friendly stats</p>
+    </div>
+  </div>
+</main>
