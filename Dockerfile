@@ -9,14 +9,14 @@ COPY angularapp/ ./
 RUN npm run build --configuration=production
 
 # Stage 2: Build Spring Boot Backend
-FROM maven:3.8.6-openjdk-17-slim AS maven-build
+FROM maven:3.9.6-eclipse-temurin-17 AS maven-build
 WORKDIR /app/backend
 COPY springapp/pom.xml ./
 COPY springapp/src ./src
 RUN mvn clean package -DskipTests -Pproduction
 
 # Stage 3: Production Runtime
-FROM openjdk:17-jre-slim
+FROM eclipse-temurin:17-jre
 WORKDIR /app
 
 # Install necessary packages
