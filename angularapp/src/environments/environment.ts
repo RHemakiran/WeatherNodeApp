@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
   apiUrl: 'http://localhost:8080/api',
-  openWeatherApiKey: '${OPENWEATHER_API_KEY:your_openweather_api_key_here}',
+  openWeatherApiKey: '67024a51bd6d7e4ee381844462e1940b',
   openWeatherBaseUrl: 'https://api.openweathermap.org/data/2.5'
 };
