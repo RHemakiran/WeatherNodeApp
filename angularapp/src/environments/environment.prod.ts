@@ -1,4 +1,6 @@
 export const environment = {
   production: true,
-  openWeatherMapApiKey: 'YOUR_API_KEY_HERE' // Replace with your actual OpenWeatherMap API key
+  apiUrl: 'https://your-render-app.onrender.com/api',
+  openWeatherApiKey: '${OPENWEATHER_API_KEY:your_openweather_api_key_here}',
+  openWeatherBaseUrl: 'https://api.openweathermap.org/data/2.5'
 };

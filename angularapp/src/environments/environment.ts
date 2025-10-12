@@ -1,4 +1,6 @@
 export const environment = {
   production: false,
-  openWeatherMapApiKey: 'demo_key_for_testing' // This is a demo key - replace with your actual OpenWeatherMap API key
+  apiUrl: 'http://localhost:8080/api',
+  openWeatherApiKey: '${OPENWEATHER_API_KEY:your_openweather_api_key_here}',
+  openWeatherBaseUrl: 'https://api.openweathermap.org/data/2.5'
 };
